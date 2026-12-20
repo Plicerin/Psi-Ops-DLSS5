@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psi-Ops with DLSS 5 neural rendering — Windows setup guide</title>
+<meta name="description" content="Run Psi-Ops: The Mindgate Conspiracy (PC, 2005) through DLSS 5 neural rendering with DLSS5-Feeder, plus a small fix pack for the two settings this game needs.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="stylesheet" href="psi.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="brand" href="#top"><span class="plate">PSI</span><span>PSI-OPS <b>/</b> DLSS 5</span></a>
+    <nav aria-label="Page">
+      <a href="#changes">What changes</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/Plicerin/Psi-Ops-DLSS5">GitHub ↗</a>
+      <a href="https://plicerin.github.io/">All games</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="screen" aria-hidden="true"><img src="media/hero.jpg" alt=""></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker"><span class="signal"></span>Unofficial Windows enhancement</p>
+      <h1>Psi-Ops<br><span>DLSS 5</span></h1>
+      <p class="deck">Midway's 2004 psychic shooter, run through NVIDIA's DLSS 5 neural rendering. A setup guide for DLSS5-Feeder and a two-setting fix pack this game needs.</p>
+      <div class="hero-links">
+        <a class="btn primary" href="#install">Set it up <span>↓</span></a>
+        <a class="under" href="#changes">What changes</a>
+      </div>
+    </div>
+  </div>
+  <p class="shot-credit"><i></i>In-game capture with DLSS 5, 3440×1440</p>
+</section>
+
+<div class="spec-strip">
+  <div class="wrap">
+    <span><b>Game</b> PC retail, Direct3D 9, 32-bit</span>
+    <span><b>Tested GPU</b> RTX 5070, driver 621.47</span>
+    <span><b>Display</b> windowed, 3440×1440</span>
+    <span><b>Measured</b> 25–40 fps with DLSS 5</span>
+  </div>
+</div>
+
+<section class="section wrap" id="changes">
+  <div class="section-head">
+    <p class="label">What changes</p>
+    <h2>A neural pass on a 2005 renderer</h2>
+  </div>
+
+  <div class="feature">
+    <figure class="compare">
+      <fieldset>
+        <legend class="sr">The control room: original or DLSS 5</legend>
+        <input class="sr r-off" type="radio" name="cmp-control" id="control-off">
+        <input class="sr r-on" type="radio" name="cmp-control" id="control-on" checked>
+        <img class="shot shot-off" src="media/control-off.jpg" alt="The control room, original rendering" width="1720" height="720">
+        <img class="shot shot-on" src="media/control-on.jpg" alt="The control room, with DLSS 5" width="1720" height="720">
+        <div class="switch" role="group" aria-label="Rendering"><label class="l-off" for="control-off">Original</label><label class="l-on" for="control-on">DLSS 5</label></div>
+      </fieldset>
+      <figcaption><span>Control room</span> Same spot, DLSS 5 toggled in game with the <code>-TestedLook</code> settings</figcaption>
+    </figure>
+    <div class="feature-copy">
+      <p class="label">How it works</p>
+      <h3>The game stays 32-bit</h3>
+      <p>Psi-Ops is a 32-bit Direct3D 9 game. DLSS 5 needs 64-bit Direct3D 11 or 12. DLSS5-Feeder bridges the two: dgVoodoo2 moves the game onto Direct3D 11, a ReShade add-on hands each frame to a 64-bit helper, and the helper runs NVIDIA's neural-rendering model through the OptiScaler DLSS-NR fork.</p>
+      <p class="key-note"><kbd>Alt</kbd>+<kbd>C</kbd> opens the feeder's panel in game</p>
+    </div>
+  </div>
+
+  <div class="gallery">
+    <h3>More of the same spots</h3>
+    <p>Each pair was captured in game seconds apart, with DLSS 5 switched off and on. The camera moves a little between shots.</p>
+    <div class="gallery-grid">
+    <figure class="compare">
+      <fieldset>
+        <legend class="sr">Telekinesis on a crate: original or DLSS 5</legend>
+        <input class="sr r-off" type="radio" name="cmp-tk" id="tk-off">
+        <input class="sr r-on" type="radio" name="cmp-tk" id="tk-on" checked>
+        <img class="shot shot-off" src="media/tk-off.jpg" alt="Telekinesis on a crate, original rendering" width="1720" height="720" loading="lazy">
+        <img class="shot shot-on" src="media/tk-on.jpg" alt="Telekinesis on a crate, with DLSS 5" width="1720" height="720" loading="lazy">
+        <div class="switch" role="group" aria-label="Rendering"><label class="l-off" for="tk-off">Original</label><label class="l-on" for="tk-on">DLSS 5</label></div>
+      </fieldset>
+      <figcaption><span>Telekinesis</span> The lift crate</figcaption>
+    </figure>
+    <figure class="compare">
+      <fieldset>
+        <legend class="sr">The green hall: original or DLSS 5</legend>
+        <input class="sr r-off" type="radio" name="cmp-hall" id="hall-off">
+        <input class="sr r-on" type="radio" name="cmp-hall" id="hall-on" checked>
+        <img class="shot shot-off" src="media/hall-off.jpg" alt="The green hall, original rendering" width="1720" height="720" loading="lazy">
+        <img class="shot shot-on" src="media/hall-on.jpg" alt="The green hall, with DLSS 5" width="1720" height="720" loading="lazy">
+        <div class="switch" role="group" aria-label="Rendering"><label class="l-off" for="hall-off">Original</label><label class="l-on" for="hall-on">DLSS 5</label></div>
+      </fieldset>
+      <figcaption><span>Green hall</span> Wall lamp and light strips</figcaption>
+    </figure>
+    <figure class="compare">
+      <fieldset>
+        <legend class="sr">The machine room: original or DLSS 5</legend>
+        <input class="sr r-off" type="radio" name="cmp-machine" id="machine-off">
+        <input class="sr r-on" type="radio" name="cmp-machine" id="machine-on" checked>
+        <img class="shot shot-off" src="media/machine-off.jpg" alt="The machine room, original rendering" width="1720" height="720" loading="lazy">
+        <img class="shot shot-on" src="media/machine-on.jpg" alt="The machine room, with DLSS 5" width="1720" height="720" loading="lazy">
+        <div class="switch" role="group" aria-label="Rendering"><label class="l-off" for="machine-off">Original</label><label class="l-on" for="machine-on">DLSS 5</label></div>
+      </fieldset>
+      <figcaption><span>Machine room</span> Wall lamp and pipework</figcaption>
+    </figure>
+    <figure class="compare">
+      <fieldset>
+        <legend class="sr">The tunnel exit: original or DLSS 5</legend>
+        <input class="sr r-off" type="radio" name="cmp-tunnel" id="tunnel-off">
+        <input class="sr r-on" type="radio" name="cmp-tunnel" id="tunnel-on" checked>
+        <img class="shot shot-off" src="media/tunnel-off.jpg" alt="The tunnel exit, original rendering" width="1720" height="720" loading="lazy">
+        <img class="shot shot-on" src="media/tunnel-on.jpg" alt="The tunnel exit, with DLSS 5" width="1720" height="720" loading="lazy">
+        <div class="switch" role="group" aria-label="Rendering"><label class="l-off" for="tunnel-off">Original</label><label class="l-on" for="tunnel-on">DLSS 5</label></div>
+      </fieldset>
+      <figcaption><span>Tunnel exit</span> A guard ahead in the dark</figcaption>
+    </figure>
+    </div>
+  </div>
+
+  <div class="rundown">
+    <article>
+      <h3>Windowed, on purpose</h3>
+      <p>Exclusive fullscreen through dgVoodoo hid the game behind the helper and dropped it to about 22 fps. In windowed mode both problems were gone. The fix pack sets this.</p>
+    </article>
+    <article>
+      <h3>The host window</h3>
+      <p>dgVoodoo reports a fullscreen swapchain even when windowed, so the feeder needs <code>host_window=3</code> (DLSS5-Feeder issue #118). A "DLSS 5 Feed host" window opens beside the game. That is expected.</p>
+    </article>
+    <article>
+      <h3>What it costs</h3>
+      <p>The neural pass takes about 20 ms of GPU time per frame on an RTX 5070 at 3440×1440 (about 14 ms for the model, 6 for DLSS). In play that meant 25–40 fps on average, with brief drops into the teens in heavy combat.</p>
+    </article>
+    <article>
+      <h3>Signed runtimes</h3>
+      <p>The tested setup used NVIDIA-signed 310.9.16 runtimes. Nothing of NVIDIA's ships here. The fix pack checks the signature of whatever copy you installed.</p>
+    </article>
+  </div>
+</section>
+
+<section class="pit" id="install">
+  <div class="section wrap">
+    <p class="label">Install</p>
+    <h2>Set it up</h2>
+    <p class="pit-intro">Two downloads: the official DLSS5-Feeder installer does the heavy lifting, then the Psi-Ops fix pack sets the two values this game needs. Neither touches <code>PsiOps.exe</code>. Everything goes in the game folder, and every file that is changed gets a backup first.</p>
+
+    <ul class="req">
+      <li><b>Game</b>Psi-Ops: The Mindgate Conspiracy, PC version</li>
+      <li><b>GPU</b>GeForce RTX 50 series (tested on an RTX 5070)</li>
+      <li><b>Driver</b>A current NVIDIA driver (tested: 621.47)</li>
+      <li><b>System</b>Windows 10 or 11, Windows PowerShell 5.1</li>
+    </ul>
+
+    <div class="downloads">
+      <a class="part" href="https://github.com/Plicerin/Psi-Ops-DLSS5/releases/latest/download/Psi-Ops-DLSS5-FixPack.zip"><strong>Fix pack</strong><span>Psi-Ops-DLSS5-FixPack.zip · fix script + launcher</span><b>↓</b></a>
+      <a class="part alt" href="https://github.com/jlrouzies-fr/DLSS5-Feeder/blob/main/tools/Install-DLSS5Feeder.ps1"><strong>DLSS5-Feeder</strong><span>Official installer · github.com/jlrouzies-fr</span><b>↗</b></a>
+    </div>
+    <p class="minor-links"><a href="https://github.com/Plicerin/Psi-Ops-DLSS5/releases">All releases and checksums</a><a href="https://github.com/Plicerin/Psi-Ops-DLSS5/issues">Report a problem</a></p>
+
+    <ol class="steps">
+      <li><strong>Optional, for widescreen:</strong> install ThirteenAG's <a href="https://github.com/ThirteenAG/WidescreenFixesPack/releases/tag/psiops">Psi-Ops Widescreen Fix</a> into the game folder. The tested setup had it, with <code>ResX = 0</code> and <code>ResY = 0</code> (desktop resolution).</li>
+      <li><strong>Run the DLSS5-Feeder installer on <code>PsiOps.exe</code>.</strong> Put <code>Install-DLSS5Feeder.ps1</code> next to the game, right-click in that folder, choose <em>Open in Terminal</em> and run:
+        <pre>powershell -ExecutionPolicy Bypass -File .\Install-DLSS5Feeder.ps1 .\PsiOps.exe -Consumer OptiScaler</pre>
+        It detects a 32-bit Direct3D 9 game and installs dgVoodoo2, ReShade, the feeder add-on, the 64-bit <code>host64\</code> helper, OptiScaler DLSS-NR and both NVIDIA runtimes. To use NVIDIA-signed runtimes you already have, add <code>-DlssNrDll</code> and <code>-DlssDll</code> with their paths (see the notes below).</li>
+      <li><strong>Run the fix pack.</strong> Extract the zip next to <code>PsiOps.exe</code> and run:
+        <pre>powershell -ExecutionPolicy Bypass -File .\Apply-PsiOpsDLSS5Fixes.ps1 -Test</pre>
+        It switches dgVoodoo to windowed, sets <code>host_window=3</code>, checks the runtime signatures, and with <code>-Test</code> runs the helper's self-test, which should end with <code>300/300 evaluates succeeded</code>. Add <code>-TestedLook</code> for the DLSS 5 settings used in the captures on this page.</li>
+      <li><strong>Start the game with <code>Start-PsiOps.cmd</code></strong> (make a desktop shortcut to it if you like). It checks that both settings are still in place, puts them back if a reinstall reset them, then starts <code>PsiOps.exe</code>. Starting <code>PsiOps.exe</code> directly works too. The game opens in a window and the "DLSS 5 Feed host" window opens beside it. Press <kbd>Alt</kbd>+<kbd>C</kbd> in the game for the feeder's panel.</li>
+      <li><strong>Turn on Smooth Motion in the NVIDIA App</strong> for smoother motion. DLSS 5 costs a lot of frame rate here (25–40 fps on an RTX 5070), and Smooth Motion is the driver's own frame generation for DirectX 11 and 12 games. Through dgVoodoo, Psi-Ops runs on DirectX 11.
+        <div class="note">
+          <p><strong>Where to find it:</strong> open the <strong>NVIDIA App</strong> → <strong>Graphics</strong> → <strong>Program settings</strong> tab → choose <strong>Psi-Ops</strong>. If it isn't listed, click <strong>Add</strong> and pick <code>PsiOps.exe</code> in the game folder. Then scroll down to <strong>Driver settings</strong>, switch <strong>Smooth Motion</strong> on, and apply. If the app asks you to restart, do so before playing.</p>
+          <p>Needs a GeForce RTX 50 or RTX 40 series card, a current driver and NVIDIA App. Smooth Motion makes motion look smoother. It doesn't make the game respond faster, and it adds a little input lag. Expect more visual artifacts when the frame rate is low, especially in combat. With this setup it hasn't been measured yet.</p>
+        </div>
+      </li>
+    </ol>
+
+    <details>
+      <summary>About the NVIDIA runtimes <span>+</span></summary>
+      <p>By default the DLSS5-Feeder installer downloads a modified <code>nvngx_dlssnr.dll</code> (310.8 "Lecram") from a community repository. It is not NVIDIA-signed. The tested setup instead used NVIDIA's own signed <code>nvngx_dlssnr.dll</code> and <code>nvngx_dlss.dll</code>, version 310.9.16, taken from a game that ships them. Some other copies passed around online were found to be tampered with.</p>
+      <p>If you have a signed copy, pass it to the installer with <code>-DlssNrDll "C:\path\nvngx_dlssnr.dll" -DlssDll "C:\path\nvngx_dlss.dll"</code>. Either way, the fix pack reports whether each runtime in <code>host64\</code> has a valid NVIDIA signature. You can also check it yourself:</p>
+      <pre>Get-AuthenticodeSignature .\host64\nvngx_dlssnr.dll | Format-List Status, SignerCertificate</pre>
+    </details>
+    <details>
+      <summary>What the fix pack changes <span>+</span></summary>
+      <ul>
+        <li><code>dgVoodoo.conf</code>: <code>[General] FullScreenMode = false</code>. The original is saved as <code>dgVoodoo.conf.before-psiops-fixes</code>.</li>
+        <li><code>dlss5-feed.cfg</code>: <code>host_window=3</code>. The original is saved as <code>dlss5-feed.cfg.before-psiops-fixes</code>. If the game folder has no <code>dlss5-feed.cfg</code> yet, it writes the tested one.</li>
+        <li>Only with <code>-TestedLook</code>: <code>host64\OptiScaler.ini</code> <code>[DlssNr]</code> gets the look used in this page's captures: <code>Preset=1</code>, <code>Style=2</code>, <code>Intensity=1.36</code>, <code>LocalStructure=1.21</code>, <code>LocalTone=1.2</code>, <code>SkinStructure=0.82</code>, <code>TransferStrength=1.22</code>. Without it, the installer's defaults (<code>auto</code>) stay. The original is saved as <code>OptiScaler.ini.before-psiops-fixes</code>. You can change these later in the feeder's panel.</li>
+        <li><code>Start-PsiOps.cmd</code> / <code>Start-PsiOps.ps1</code>, the launcher, only reads these two settings and re-runs the fix script if either has changed. If they can't be put back, it says so and does not start the game.</li>
+        <li>Nothing else. It downloads nothing, changes nothing outside the game folder, and never touches <code>PsiOps.exe</code>. It is safe to run again.</li>
+      </ul>
+      <p>The retail <code>PsiOps.exe</code> the script checks for has SHA-256 <code>370c0f5963cec66c2f9d52d63a4a1a3519e9baeaa109bb6d75f94a79f0668818</code>. The test PC's copy also had a small 120 Hz patch. That patch only takes effect with <code>VerticalSync=0</code>, and it was inactive during testing (<code>VerticalSync=1</code>). The fresh-install test used the unpatched exe. If yours differs, the script warns but still applies the settings, which don't depend on the exe.</p>
+    </details>
+    <details>
+      <summary>Checking that it works <span>+</span></summary>
+      <ul>
+        <li>Line 1 of <code>dlss5-feed.log</code> in the game folder names the feeder version (<code>dlss5-feed32 …</code>).</li>
+        <li><code>host64\OptiScaler.log</code> shows a <code>DLSS-NR GPU window … model mean</code> line while the neural pass runs. That line is the real proof.</li>
+        <li>The host's log may say the consumer "did not intercept". With this OptiScaler build that is a false alarm: look for the OptiScaler line instead.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Uninstall <span>+</span></summary>
+      <p>Run <code>.\Apply-PsiOpsDLSS5Fixes.ps1 -Restore</code> to put back the files it changed. To remove DLSS5-Feeder, dgVoodoo2 and ReShade, follow the DLSS5-Feeder README. Its installer backs up every file it replaces.</p>
+    </details>
+    <details>
+      <summary>Known issues <span>+</span></summary>
+      <ul>
+        <li>The game can reset its own <code>GameConfig.ini</code> to defaults. This is a bug in the game, unrelated to this setup.</li>
+        <li>Psi-Ops crashed once during testing, in heavy combat. The crash was in the game's own sound-streaming code: it read an audio stream that had already been freed. It's a bug in the game, but the low frame rate under DLSS 5 may make it more likely.</li>
+        <li>A blank white rectangle sometimes appears near the top right of the screen, with DLSS 5 on or off. Opening the pause menu (<kbd>Esc</kbd>) and returning clears it. The cause is still being investigated.</li>
+        <li>Only one configuration has been tested: an RTX 5070, driver 621.47, 3440×1440, with the NVIDIA-signed 310.9.16 runtimes. Other cards and runtimes are untested.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Unofficial community guide. Psi-Ops: The Mindgate Conspiracy belongs to its respective owners. DLSS5-Feeder by jlrouzies-fr, OptiScaler and its DLSS-NR forks by their authors, ReShade by crosire, dgVoodoo2 by Dege, Widescreen Fix by ThirteenAG. DLSS is a trademark of NVIDIA; this project is not affiliated with NVIDIA.</p>
+  <a href="https://plicerin.github.io/">All games →</a>
+</footer>
+</body>
+</html>
