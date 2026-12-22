@@ -60,13 +60,6 @@ Other GPUs, drivers and runtime builds are untested.
 
    Without it, the installer's defaults (`auto`) stay. You can change these later in the feeder's panel (Alt+C).
 4. **Start the game with `Start-PsiOps.cmd`.** You can make a desktop shortcut to it. It checks that both settings are still in place, puts them back if a dgVoodoo or Feeder reinstall reset them, then starts `PsiOps.exe`. Starting `PsiOps.exe` directly works too. The game opens in a window, and a "DLSS 5 Feed host" window opens beside it, which is expected. Press <kbd>Alt</kbd>+<kbd>C</kbd> in the game for the feeder's panel.
-5. **Turn on Smooth Motion in the NVIDIA App** for smoother motion. DLSS 5 costs a lot of frame rate here (25–40 fps on an RTX 5070), and Smooth Motion is the driver's own frame generation for DirectX 11 and 12 games. Through dgVoodoo, Psi-Ops runs on DirectX 11.
-
-   **Where to find it:**
-   1. Open the **NVIDIA App** → **Graphics** → **Program settings** tab → choose **Psi-Ops**. If it isn't listed, click **Add** and pick `PsiOps.exe` in the game folder.
-   2. Scroll down to **Driver settings**, switch **Smooth Motion** on, and apply. If the app asks you to restart, do so before playing.
-
-   It needs a GeForce RTX 50 or RTX 40 series card, a current driver and NVIDIA App. Smooth Motion makes motion look smoother. It doesn't make the game respond faster, and it adds a little input lag. Expect more visual artifacts when the frame rate is low, especially in combat. With this setup it hasn't been measured yet.
 
 ## About the NVIDIA runtimes
 
@@ -95,6 +88,7 @@ Get-AuthenticodeSignature .\host64\nvngx_dlssnr.dll | Format-List Status, Signer
 
 - The game can reset its own `GameConfig.ini` to defaults. This is a bug in the game, unrelated to this setup.
 - Psi-Ops crashed once during testing, in heavy combat. The crash was in the game's own sound-streaming code: it read an audio stream that had already been freed. It's a bug in the game, but the low frame rate under DLSS 5 may make it more likely.
+- NVIDIA Smooth Motion can't be used to raise the frame rate: the NVIDIA App lists it as unsupported for `PsiOps.exe` (tested on an RTX 5070).
 - A blank white rectangle sometimes appears near the top right of the screen, with DLSS 5 on or off. Opening the pause menu (Esc) and returning clears it. The cause is still being investigated.
 
 ## Credits

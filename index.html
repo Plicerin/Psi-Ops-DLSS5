@@ -174,12 +174,6 @@
         <pre>powershell -ExecutionPolicy Bypass -File .\Apply-PsiOpsDLSS5Fixes.ps1 -Test</pre>
         It switches dgVoodoo to windowed, sets <code>host_window=3</code>, checks the runtime signatures, and with <code>-Test</code> runs the helper's self-test, which should end with <code>300/300 evaluates succeeded</code>. Add <code>-TestedLook</code> for the DLSS 5 settings used in the captures on this page.</li>
       <li><strong>Start the game with <code>Start-PsiOps.cmd</code></strong> (make a desktop shortcut to it if you like). It checks that both settings are still in place, puts them back if a reinstall reset them, then starts <code>PsiOps.exe</code>. Starting <code>PsiOps.exe</code> directly works too. The game opens in a window and the "DLSS 5 Feed host" window opens beside it. Press <kbd>Alt</kbd>+<kbd>C</kbd> in the game for the feeder's panel.</li>
-      <li><strong>Turn on Smooth Motion in the NVIDIA App</strong> for smoother motion. DLSS 5 costs a lot of frame rate here (25–40 fps on an RTX 5070), and Smooth Motion is the driver's own frame generation for DirectX 11 and 12 games. Through dgVoodoo, Psi-Ops runs on DirectX 11.
-        <div class="note">
-          <p><strong>Where to find it:</strong> open the <strong>NVIDIA App</strong> → <strong>Graphics</strong> → <strong>Program settings</strong> tab → choose <strong>Psi-Ops</strong>. If it isn't listed, click <strong>Add</strong> and pick <code>PsiOps.exe</code> in the game folder. Then scroll down to <strong>Driver settings</strong>, switch <strong>Smooth Motion</strong> on, and apply. If the app asks you to restart, do so before playing.</p>
-          <p>Needs a GeForce RTX 50 or RTX 40 series card, a current driver and NVIDIA App. Smooth Motion makes motion look smoother. It doesn't make the game respond faster, and it adds a little input lag. Expect more visual artifacts when the frame rate is low, especially in combat. With this setup it hasn't been measured yet.</p>
-        </div>
-      </li>
     </ol>
 
     <details>
@@ -216,6 +210,7 @@
       <ul>
         <li>The game can reset its own <code>GameConfig.ini</code> to defaults. This is a bug in the game, unrelated to this setup.</li>
         <li>Psi-Ops crashed once during testing, in heavy combat. The crash was in the game's own sound-streaming code: it read an audio stream that had already been freed. It's a bug in the game, but the low frame rate under DLSS 5 may make it more likely.</li>
+        <li>NVIDIA Smooth Motion can't be used to raise the frame rate: the NVIDIA App lists it as unsupported for <code>PsiOps.exe</code> (tested on an RTX 5070).</li>
         <li>A blank white rectangle sometimes appears near the top right of the screen, with DLSS 5 on or off. Opening the pause menu (<kbd>Esc</kbd>) and returning clears it. The cause is still being investigated.</li>
         <li>Only one configuration has been tested: an RTX 5070, driver 621.47, 3440×1440, with the NVIDIA-signed 310.9.16 runtimes. Other cards and runtimes are untested.</li>
       </ul>

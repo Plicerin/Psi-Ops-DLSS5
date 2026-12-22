@@ -16,6 +16,3 @@ Then extract these files next to PsiOps.exe and run:
                               -Restore     puts back the files it changed
   Start-PsiOps.cmd            launcher: checks both settings, fixes them if a reinstall
                               reset them, then starts PsiOps.exe.
-
-Optional: turn on Smooth Motion for PsiOps.exe in the NVIDIA App
-(Graphics > Program settings > Psi-Ops > Driver settings > Smooth Motion).
